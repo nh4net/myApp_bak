@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Swiper demo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1" />
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.js"></script>
+
+    <!-- Demo styles -->
+    <style>
+        /* 1. 화면의 기본 도화지 설정 */
+        html,
+        body {
+            position: relative;
+            height: 100%;
+            /* 웹 브라우저 화면의 높이를 100% 꽉 채워서 사용 */
+        }
+
+        /* 2. 전체 웹페이지의 배경과 기본 설정 */
+        body {
+            background: #000;
+            /* 배경을 검은색으로 설정 */
+            font-family:
+                Helvetica Neue,
+                Helvetica,
+                Arial,
+                sans-serif;
+            /* 기본 글꼴(폰트) 종류 지정 */
+            font-size: 14px;
+            /* 기본 글자 크기 지정 */
+            color: #fff;
+            /* 글자 색상을 흰색으로 설정 */
+            margin: 0;
+            /* 브라우저 기본 바깥 여백 없애기 (슬라이더를 화면 끝에 밀착) */
+            padding: 0;
+            /* 브라우저 기본 안쪽 여백 없애기 */
+        }
+
+        /* 3. 스와이퍼(슬라이더) 전체 영역 크기 설정 */
+        .swiper {
+            width: 600px;            
+            height: 300px;            
+        }
+
+        /* 4. 각각의 개별 슬라이드(회색 네모 상자) 디자인 */
+        .swiper-slide {
+            text-align: center;
+            /* 텍스트를 가로 기준 가운데 정렬 */
+            font-size: 18px;
+            /* 슬라이드 안의 글자 크기를 18px로 키움 */
+            background: #444;
+            /* 슬라이드의 배경색을 짙은 회색으로 설정 */
+
+            /* Flexbox를 사용해 슬라이드 안의 내용물(글자나 이미지)을 가로세로 정중앙에 배치하는 마법의 3줄 */
+            display: flex;
+            justify-content: center;
+            /* 가로 기준 정중앙 배치 */
+            align-items: center;
+            /* 세로 기준 정중앙 배치 */
+        }
+
+        /* 5. 슬라이드 안에 이미지가 들어갈 경우를 대비한 셋팅 */
+        .swiper-slide img {
+            display: block;
+            /* 이미지를 블록 요소로 만들어 하단에 생기는 불필요한 여백 제거 */
+            width: 100%;
+            /* 이미지를 슬라이드 가로 크기에 꽉 채움 */
+            height: 100%;
+            /* 이미지를 슬라이드 세로 크기에 꽉 채움 */
+            object-fit: cover;
+            /* 이미지가 찌그러지지 않고 예쁜 비율을 유지하며 꽉 차도록 잘라냄(크롭) */
+        }
+    </style>
+</head>
+
+<body>
+    <div class="swiper mySwiper">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide"><img src="./img1.jpg"></div>
+            <div class="swiper-slide"><img src="./img2.jpg"></div>
+            <div class="swiper-slide"><img src="./img3.jpg"></div>            
+        </div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-pagination"></div>
+    </div>
+
+    <script>
+        var swiper = new Swiper('.mySwiper', {
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            autoplay: {
+                delay: 3000, // 3초마다 자동으로 슬라이드 전환
+                disableOnInteraction: false, // 사용자가 조작해도 자동 재생 유지
+            },            
+            effect: 'fade', // 페이드 효과 적용
+            fadeEffect: {
+                crossFade: true // 슬라이드 간 부드러운 전환
+            },
+            
+            
+        });
+    </script>
+</body>
+
+</html>
