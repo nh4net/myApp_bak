@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Axios + Swiper.js 동적 슬라이더</title>
+    
+    <!-- 12주차: Swiper.js CSS 로드 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 50px;
+        }
+
+        /* Swiper 컨테이너 크기 지정 */
+        .swiper {
+            width: 600px;
+            height: 400px;
+            background-color: #fff;            
+        }
+
+        /* 개별 슬라이드 스타일 */
+        .swiper-slide {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .swiper-slide img {
+            width: 250px;
+            height: 250px;
+            border-radius: 10px;
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+
+        .swiper-slide p {
+            font-size: 16px;
+            color: #333;
+            font-weight: bold;
+            margin: 0;
+            /* 텍스트가 길 경우 말줄임 처리 */
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            width: 80%;
+        }
+    </style>
+</head>
+<body>
+    <!-- Swiper 기본 HTML 구조 -->
+    <div class="swiper mySwiper">
+        <div class="swiper-wrapper" id="slide-container">
+            <!-- 자바스크립트 Axios를 통해 이곳에 동적으로 슬라이드가 추가됩니다 -->
+        </div>
+        
+        <!-- 네비게이션 버튼 -->
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+        <!-- 페이징(점) -->
+        <div class="swiper-pagination"></div>
+    </div>
+
+    <!-- 11주차: Axios 로드 -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <!-- 12주차: Swiper.js JS 로드 -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        // 1. API에서 데이터를 가져오는 비동기 함수
+        async function fetchImagesAndInitSwiper() {
+            try {
+                // Axios를 사용하여 이미지 데이터 10개 호출
+                const response = await axios.get('https://jsonplaceholder.typicode.com/photos?_limit=10');
+                const images = response.data; // Axios는 response.json() 없이 바로 data 접근 가능!
+                
+                const slideContainer = document.getElementById('slide-container');
+                
+                // 2. 받아온 데이터를 기반으로 슬라이드 요소 동적 생성
+                let slidesHTML = '';
+                images.forEach(image => {
+                    slidesHTML += `
+                        <div class="swiper-slide">
+                            <img src="${image.url}" alt="${image.title}">
+                            <p>${image.title}</p>
+                        </div>
+                    `;
+                });
+                
+                // HTML에 슬라이드 삽입
+                slideContainer.innerHTML = slidesHTML;
+
+                // 3. DOM 요소가 모두 생성된 후에 Swiper 초기화 진행
+                const swiper = new Swiper(".mySwiper", {
+                    loop: true, // 무한 반복
+                    pagination: {
+                        el: ".swiper-pagination",
+                        clickable: true,
+                    },
+                    navigation: {
+                        nextEl: ".swiper-button-next",
+                        prevEl: ".swiper-button-prev",
+                    },
+                    autoplay: {
+                        delay: 2500, // 2.5초마다 자동 슬라이드
+                        disableOnInteraction: false,
+                    }
+                });
+
+            } catch (error) {
+                console.error("데이터를 불러오는 중 오류가 발생했습니다:", error);
+                document.getElementById('slide-container').innerHTML = "<p>데이터를 불러오지 못했습니다.</p>";
+            }
+        }
+
+        // 함수 실행
+        fetchImagesAndInitSwiper();
+    </script>
+</body>
+</html>
